@@ -12,7 +12,7 @@ This logs collector project was created to collect logs from Linux Kubernetes no
 
 ## Usage
 
-The script needs to be downloaded and run directly on the node, using the `root` user or `sudo`.
+The script needs to be downloaded and run directly on the node, using the `root` user or `sudo`, unless you use -N option that allow to gather minimal information on RKE2_K8S, ETCD, CRD and OS.
 
 Output will be written to `/tmp` as a tar.gz archive named `<hostname>-<date>.tar.gz`, the default output directory can be changed with the `-d` flag.
 
@@ -57,6 +57,8 @@ Rancher 2.x logs-collector
   -p    When supplied runs with the default nice/ionice priorities, otherwise use the lowest priorities
   -f    Force log collection if the minimum space isn't available
   -o    Obfuscate IP addresses and hostnames
+  -N    Run as Non root user. Some root only information will be missing like journalctl or messages logs.
+        You need that ${HOME}/.kube/config file exist for kubectl, and that crictl can run as non root user.
 ```
 
 ## Scope of collection
